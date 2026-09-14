@@ -1,23 +1,38 @@
 # Dependencies
 node_modules/
+**/node_modules/
 /.pnp
 .pnp.js
 
-# Environment variables & sensitive configuration
+# Environment variables & Sensitive Credentials
 .env
+.env.*
 .env.local
 .env.development.local
 .env.test.local
 .env.production.local
 *.env
+**/.env
+**/.env.*
+serviceAccountKey.json
+*serviceAccount*.json
+firebase-key*.json
+*.pem
+*.key
+*.cert
+*.crt
+*.pfx
+*.p12
 
 # Build & output directories
 dist/
+dist-ssr/
 build/
 out/
 .next/
 .nuxt/
 .output/
+.vite/
 
 # Logs
 logs
