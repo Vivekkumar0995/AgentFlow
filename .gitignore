@@ -7,6 +7,8 @@ node_modules/
 # Environment variables & Sensitive Credentials
 .env
 .env.*
+!.env.example
+!.env.*.example
 .env.local
 .env.development.local
 .env.test.local
@@ -14,15 +16,45 @@ node_modules/
 *.env
 **/.env
 **/.env.*
-serviceAccountKey.json
+!.env.example
+!.env.*.example
+*.secret
+*.secrets
+*.secret.*
+*.secrets.*
+*.secret.json
+*.secrets.json
+*credentials*.json
+*credential*.json
 *serviceAccount*.json
+serviceAccountKey.json
 firebase-key*.json
+firebase-adminsdk*.json
+client_secret*.json
+secrets.json
+secrets.*
+config.local.*
+config.secret.*
+*.jks
+*.keystore
+*.mobileprovision
+*.p8
+*.p12
+*.pfx
+*.der
+*.csr
+*.ovpn
+id_rsa
+id_rsa.*
+id_dsa
+id_ecdsa
+id_ed25519
+*.tfstate
+*.tfstate.*
 *.pem
 *.key
 *.cert
 *.crt
-*.pfx
-*.p12
 
 # Build & output directories
 dist/
