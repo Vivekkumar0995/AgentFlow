@@ -1,5 +1,16 @@
+import dotenv from "dotenv"
 import { ChatGroq } from "@langchain/groq"
 import { ChatGoogleGenerativeAI } from "@langchain/google-genai"
+import path from "node:path"
+import { fileURLToPath } from "node:url"
+
+const configDirectory = path.dirname(fileURLToPath(import.meta.url))
+dotenv.config({ path: path.resolve(configDirectory, "../.env") })
+dotenv.config({ path: path.resolve(configDirectory, "../../../../.env") })
+
+if (!process.env.GROQ_API_KEY) {
+    throw new Error("GROQ_API_KEY is missing")
+}
 
 const groq = new ChatGroq({
     model: "openai/gpt-oss-120b",

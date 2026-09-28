@@ -13,14 +13,15 @@ export const login = async (req, res) => {
         let user = await User.findOne({ firebaseUid: decode.uid });
 
         if (!user) {
-
             user = await User.create({
                 firebaseUid: decode.uid,
                 name: decode.name,
                 email: decode.email,
                 avatar: decode.picture
             })
-
+        } else if (!user.avatar && decode.picture) {
+            user.avatar = decode.picture;
+            await user.save();
         }
 
         const sessionId = randomUUID()
