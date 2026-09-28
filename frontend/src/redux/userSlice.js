@@ -12,5 +12,5 @@ const userSlice = createSlice({
     }
 })
 
-export const {setUserdata} = userSlice.actions 
+export const {setUserdata , setUserdata: setUserData} = userSlice.actions 
 export default userSlice.reducer
