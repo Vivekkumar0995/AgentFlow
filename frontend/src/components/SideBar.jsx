@@ -34,13 +34,19 @@ function SideBar() {
     const getConv = async () => {
       const data = await getConversations();
       dispatch(setConversations(data));
+      if (data?.length && !selectedConversation?._id) {
+        dispatch(setSelectedConversation(data[0]));
+      }
     };
     getConv();
   }, [userData?._id]);
 
   const handleCreateConversation = async () => {
     const data = await createConversation();
-    dispatch(addConversation(data));
+    if (data?._id) {
+      dispatch(addConversation(data));
+      dispatch(setSelectedConversation(data));
+    }
   };
 
   if (collapsed) {
