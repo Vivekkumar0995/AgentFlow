@@ -15,7 +15,15 @@ app.get("/",(req,res)=>{
     res.json({message:"chat service is running"})
 })
 
-app.listen(port,()=>{
-    console.log(`chat service is running on port ${port}`)
-    connectDb()
-}) 
+const startServer = async () => {
+    await connectDb()
+
+    app.listen(port,()=>{
+        console.log(`chat service is running on port ${port}`)
+    })
+}
+
+startServer().catch((error) => {
+    console.error("chat service failed to start:", error.message)
+    process.exit(1)
+})
