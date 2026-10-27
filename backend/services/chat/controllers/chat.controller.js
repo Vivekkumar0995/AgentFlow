@@ -4,7 +4,10 @@ import Message from "../models/message.model.js"
 export const createConversation = async (req,res) => {
     try {
         const userId = req.headers["x-user-id"]
-        console.log("userId: ",userId)    
+        if (!userId) {
+            return res.status(401).json({message:"User authentication is required"})
+        }
+
         const conversation = await Conversation.create({
             userId:userId
         })
@@ -12,14 +15,18 @@ export const createConversation = async (req,res) => {
         return res.status(200).json(conversation)
     } 
     catch (error) {
-        return res.status(500).json({message:`create conversation error ${error}`})
+        console.error("create conversation error:", error)
+        return res.status(500).json({message:"Unable to create conversation"})
     }
 }
 
 export const getConversations = async (req,res) => {
     try {
         const userId = req.headers["x-user-id"]
-        console.log("userId: ",userId)    
+        if (!userId) {
+            return res.status(401).json({message:"User authentication is required"})
+        }
+
         const conversation = await Conversation.find({
             userId:userId
         }).sort({updatedAt: -1})
@@ -27,7 +34,8 @@ export const getConversations = async (req,res) => {
         return res.status(200).json(conversation)
     } 
     catch (error) {
-        return res.status(500).json({message:`get conversation error ${error}`})
+        console.error("get conversations error:", error)
+        return res.status(500).json({message:"Unable to get conversations"})
     }
 }
 
@@ -47,11 +55,12 @@ export const updateConversation = async (req,res) => {
 
 export const saveMessage = async (req,res) => {
     try {
-        const {conversationId,role,content} = req.body
+        const {conversationId,role,content,images} = req.body
         const message = await Message.create({
             conversationId,
             content,
-            role
+            role,
+            images
         })
         return res.status(200).json(message)
     } 

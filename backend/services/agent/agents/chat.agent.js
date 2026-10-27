@@ -6,9 +6,17 @@ export const chatAgent = async (state) => {
   const llm = await getModel("chat");
 
   const history = await getMemory(state.conversationId)
+
+  const searchContext = state.searchResults?`Web Search Results: ${JSON.stringify(state.searchResults)} Answer the user using only the above search results.`:""
+
   const systemPrompt = `
   You are AgentFlowAi, an intelligent AI assistant.
-  
+  ${searchContext}
+
+  if searchContext exists:
+  - use search results to Answer.
+  - Do not mention internal tools.
+
   Rules:
   - for simple questions, greeting, and short queries, respond naturally in plain text and use relevant emoji's
   - for technical, educational, coding or detailed topic use clean Markdown
